@@ -1,0 +1,33 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+.env.*
+
+# SQLite databases
+instance/*.db
+*.sqlite3
+
+# Node / frontend build outputs
+node_modules/
+dist/
+build/
+
+# macOS / Linux files
+.DS_Store
+Thumbs.db
+
+# Coverage / reports
+.coverage
+htmlcov/
+
+# Docker
+*.log

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin · Emergency Help Finder</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="/">Emergency Help Finder</a>
+        <span class="text-white">Admin Dashboard</span>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Add emergency center</h5>
+              <form id="add-center-form" class="mt-3">
+                <div class="mb-2">
+                  <input class="form-control" name="name" placeholder="Name" required />
+                </div>
+                <div class="mb-2">
+                  <select class="form-select" name="type" required>
+                    <option value="hospital">Hospital</option>
+                    <option value="police">Police</option>
+                    <option value="ambulance">Ambulance</option>
+                    <option value="pharmacy">Pharmacy</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <input class="form-control" name="address" placeholder="Address" />
+                </div>
+                <div class="mb-2">
+                  <input class="form-control" name="contact" placeholder="Contact number" required />
+                </div>
+                <div class="mb-2">
+                  <input class="form-control" name="lat" placeholder="Latitude" />
+                </div>
+                <div class="mb-2">
+                  <input class="form-control" name="lng" placeholder="Longitude" />
+                </div>
+                <div class="mb-2">
+                  <input class="form-control" name="place" placeholder="City / place (optional geocode)" />
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" name="is_24h" id="is24h" />
+                  <label class="form-check-label" for="is24h">24/7 service</label>
+                </div>
+                <button class="btn btn-danger w-100" type="submit">Add center</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body">
+              <h5 class="card-title">Admin token</h5>
+              <p class="text-muted small">
+                All write operations require the server-side <code>ADMIN_TOKEN</code>. Paste the token below to authenticate requests from this dashboard.
+              </p>
+              <div class="input-group mb-2">
+                <input class="form-control" id="admin-token" placeholder="Enter token" />
+                <button class="btn btn-outline-secondary" id="save-token" type="button">Save</button>
+              </div>
+              <div class="form-text">Token is only stored in your browser.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">Registered emergency centers</h5>
+                <button class="btn btn-sm btn-outline-primary" id="refresh-centers">Refresh</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle" id="centers-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Contact</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="5" class="text-center text-muted">Loading centers…</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/config.js"></script>
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>
