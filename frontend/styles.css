@@ -1,0 +1,55 @@
+:root {
+  --brand-red: #c1121f;
+  --brand-dark: #0b090a;
+  --brand-gray: #f8f9fa;
+}
+
+body {
+  background-color: #f3f5f7;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.navbar {
+  background: linear-gradient(90deg, var(--brand-red), #ff5f5f);
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.map-panel {
+  min-height: 420px;
+  border-radius: 1rem;
+}
+
+#results-list .list-group-item {
+  border: none;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  background: var(--brand-gray);
+}
+
+.badge-open {
+  background: rgba(15, 160, 70, 0.15);
+  color: #0f8d3b;
+}
+
+.badge-closed {
+  background: rgba(193, 18, 31, 0.15);
+  color: var(--brand-red);
+}
+
+.badge-busy {
+  background: rgba(232, 143, 0, 0.15);
+  color: #bd7200;
+}
+
+.contact-buttons a {
+  min-width: 90px;
+}
+
+@media (max-width: 992px) {
+  .map-panel {
+    min-height: 320px;
+  }
+}

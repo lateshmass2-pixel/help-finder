@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  emergency-help:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-change-me-admin-token}
+    volumes:
+      - ./instance:/app/instance
+      - ./frontend/config.js:/app/frontend/config.js:ro
+    restart: unless-stopped
